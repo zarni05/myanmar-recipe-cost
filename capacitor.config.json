@@ -1,0 +1,10 @@
+{
+  "appId": "com.restaurant.recipecost",
+  "appName": "ဟင်းချက်စရိတ်တွက်စက်",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
