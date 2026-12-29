@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F6B4E" />
+  <meta name="description" content="မြန်မာစားသောက်ဆိုင်များအတွက် အော့ဖ်လိုင်းသုံး ဟင်းချက်စရိတ်နှင့် ရောင်းစျေးတွက်ချက်စက်" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>ဟင်းချက်စရိတ်တွက်စက်</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <style>
+    @font-face {
+      font-family: 'Noto Sans Myanmar';
+      src: url('fonts/NotoSansMyanmar-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Sans Myanmar';
+      src: url('fonts/NotoSansMyanmar-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F4F6F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F0F5F2;
+      --border: #E0E6E2;
+      --text: #15221C;
+      --text-muted: #586A62;
+      --primary: #0F6B4E;
+      --primary-dark: #0A523B;
+      --primary-soft: #E6F3EE;
+      --amber: #C96A09;
+      --amber-soft: #FEF3E2;
+      --danger: #C53030;
+      --danger-soft: #FDECEC;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(15, 45, 33, 0.06);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Myanmar', 'Padauk', 'Pyidaungsu', 'Myanmar Text', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(10, 60, 44, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+      line-height: 1.2;
+    }
+
+    .offline-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Form Controls */
+    .field {
+      margin-bottom: 12px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 107, 78, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .stepper button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stepper button:active {
+      background: var(--primary-soft);
+    }
+
+    .stepper input {
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      border: none;
+      text-align: center;
+      font-weight: 700;
+      font-size: 16px;
+      outline: none;
+      background: transparent;
+    }
+
+    /* Slider */
+    .slider-wrap {
+      padding: 6px 0 2px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .slider-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #C7E3D7;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #F6CBCB;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* Ingredient Items */
+    .ing-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #FAFBF9;
+    }
+
+    .ing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ing-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .ing-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .ing-cost {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .ing-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ing-actions button {
+      flex: 1;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: linear-gradient(160deg, #0F6B4E 0%, #0A4D38 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 18px 16px;
+    }
+
+    .summary-card .card-title {
+      color: #FFFFFF;
+    }
+
+    .summary-hero {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .summary-hero-label {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    .summary-hero-price {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin: 2px 0;
+    }
+
+    .summary-hero-sub {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .summary-stat {
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .summary-stat-label {
+      font-size: 11.5px;
+      opacity: 0.86;
+    }
+
+    .summary-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .summary-breakdown {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .bd-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+
+    .bd-row span:first-child {
+      opacity: 0.88;
+    }
+
+    .summary-card .btn-white {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+    }
+
+    .summary-card .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Market & Saved List Items */
+    .market-item, .recipe-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .market-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .market-price {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .recipe-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+      background: var(--bg);
+      padding: 9px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .recipe-metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .recipe-metric-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .recipe-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--text-muted);
+      font-size: 14px;
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      background: #FAFBF9;
+    }
+
+    /* Live Preview Box inside forms */
+    .calc-preview {
+      background: var(--primary-soft);
+      border: 1px solid #C7E3D7;
+      color: var(--primary-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 44px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--primary);
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(16, 30, 24, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .summary-text-box {
+      white-space: pre-wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: #14261F;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .search-input {
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 11h16a1 1 0 0 1 1 1v2a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-2a1 1 0 0 1 1-1Z"/>
+          <path d="M9 7V5"/>
+          <path d="M12 7V4"/>
+          <path d="M15 7V5"/>
+          <path d="M2 11h20"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ဟင်းချက်စရိတ်တွက်စက်</h1>
+        <div class="brand-sub">Recipe Cost &amp; Pricing Calculator</div>
+      </div>
+    </div>
+    <span class="offline-badge">အော့ဖ်လိုင်း</span>
+  </header>
+
+  <main>
+    <!-- TAB 1: CALCULATOR -->
+    <section id="tab-calc" class="tab-panel active" aria-label="တွက်ချက်ရန်">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">ဟင်းပွဲအချက်အလက်</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-new-recipe">အသစ်စရန်</button>
+        </div>
+        <div class="field">
+          <label for="dish-name">ဟင်းပွဲအမည်</label>
+          <input type="text" id="dish-name" class="input" placeholder="ဥပမာ - ဝက်သားအချိုချက်" />
+        </div>
+        <div class="field">
+          <label for="servings-input">ပွဲအရေအတွက် (Servings)</label>
+          <div class="stepper">
+            <button type="button" id="servings-dec" aria-label="လျှော့ရန်">−</button>
+            <input type="number" id="servings-input" inputmode="numeric" min="1" step="1" value="1" />
+            <button type="button" id="servings-inc" aria-label="တိုးရန်">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            ပါဝင်ပစ္စည်းများ
+            <span class="pill" id="ing-count-badge">0</span>
+          </h2>
+        </div>
+
+        <div id="ingredient-list"></div>
+
+        <div class="btn-row" style="margin-top: 10px;">
+          <button type="button" class="btn btn-primary" id="btn-open-add-ing">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            အသစ်ထည့်ရန်
+          </button>
+          <button type="button" class="btn btn-soft" id="btn-open-market-picker">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            စျေးကွက်မှရွေးရန်
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">ကုန်ကျစရိတ်နှင့် အမြတ်သတ်မှတ်ချက်</h2>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="wastage-input">လေလွင့်စရိတ် (%)</label>
+            <input type="number" id="wastage-input" class="input" inputmode="decimal" min="0" max="100" step="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="packaging-input">ထုပ်ပိုးမှု/တွဲဖက် (MMK/ပွဲ)</label>
+            <input type="number" id="packaging-input" class="input" inputmode="decimal" min="0" step="50" value="300" />
+          </div>
+        </div>
+        <div class="field slider-wrap" style="margin-top: 8px;">
+          <div class="slider-top">
+            <label for="target-fc-slider" style="margin: 0;">ရည်မှန်း စားသောက်ကုန်စရိတ် % (Target Food Cost)</label>
+            <span class="slider-val" id="target-fc-label">35%</span>
+          </div>
+          <input type="range" id="target-fc-slider" min="20" max="50" step="1" value="35" />
+          <div class="slider-scale">
+            <span>20% (အမြတ်များ)</span>
+            <span>35% (ပုံမှန်)</span>
+            <span>50% (အမြတ်နည်း)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card summary-card">
+        <div class="card-header" style="margin-bottom: 4px;">
+          <h2 class="card-title">တွက်ချက်မှု အနှစ်ချုပ်</h2>
+          <span class="pill" style="background: rgba(255,255,255,0.2); color: #fff;" id="actual-fc-badge">FC 35%</span>
+        </div>
+
+        <div class="summary-hero">
+          <div class="summary-hero-label">အကြံပြုရောင်းစျေး (100 ကျပ်အနီးဆုံး)</div>
+          <div class="summary-hero-price" id="sum-rec-price">0 ကျပ်</div>
+          <div class="summary-hero-sub" id="sum-raw-price-note">တွက်ချက်စျေးအတိအကျ - 0 ကျပ်</div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-stat">
+            <div class="summary-stat-label">တစ်အိုးလုံးကုန်ကျစရိတ်</div>
+            <div class="summary-stat-val" id="sum-batch-cost">0 ကျပ်</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">တစ်ပွဲစာအသားတင်စရိတ်</div>
+            <div class="summary-stat-val" id="sum-serving-cost">0 ကျပ်</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">တစ်ပွဲအမြတ်ငွေ</div>
+            <div class="summary-stat-val" id="sum-profit-mmk">0 ကျပ်</div>
+          </div>
+          <div class="summary-stat">
+            <div class="summary-stat-label">အမြတ်ရာခိုင်နှုန်း (Margin)</div>
+            <div class="summary-stat-val" id="sum-profit-pct">0%</div>
+          </div>
+        </div>
+
+        <div class="summary-breakdown">
+          <div class="bd-row">
+            <span>ပါဝင်ပစ္စည်း မူရင်းစရိတ်</span>
+            <strong id="bd-raw">0 ကျပ်</strong>
+          </div>
+          <div class="bd-row">
+            <span id="bd-wastage-label">လေလွင့်စရိတ် (10%)</span>
+            <strong id="bd-wastage">0 ကျပ်</strong>
+          </div>
+          <div class="bd-row">
+            <span id="bd-pack-label">ထုပ်ပိုးမှုနှင့် တွဲဖက် (1 ပွဲ)</span>
+            <strong id="bd-pack">0 ကျပ်</strong>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top: 14px;">
+          <button type="button" class="btn btn-white" id="btn-save-recipe">ဟင်းပွဲသိမ်းရန်</button>
+          <button type="button" class="btn btn-glass" id="btn-copy-summary">အနှစ်ချုပ် ကော်ပီ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MARKET PRICE BOOK -->
+    <section id="tab-market" class="tab-panel" aria-label="စျေးကွက်ပေါက်စျေး">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">စျေးကွက်ပေါက်စျေး စာရင်း</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-add-market">+ ပစ္စည်းအသစ်</button>
+        </div>
+        <input type="search" id="market-search" class="input search-input" placeholder="ပစ္စည်းအမည် ရှာဖွေရန်..." />
+        <div id="market-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SAVED RECIPES -->
+    <section id="tab-saved" class="tab-panel" aria-label="သိမ်းထားသောဟင်းပွဲများ">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            သိမ်းထားသောဟင်းပွဲများ
+            <span class="pill" id="saved-count-badge">0</span>
+          </h2>
+        </div>
+        <input type="search" id="saved-search" class="input search-input" placeholder="ဟင်းပွဲအမည် ရှာဖွေရန်..." />
+        <div id="saved-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="အဓိက မီနူး">
+    <button type="button" class="nav-btn active" data-tab="calc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2" width="16" height="20" rx="2"/>
+        <line x1="8" y1="6" x2="16" y2="6"/>
+        <line x1="8" y1="11" x2="8.01" y2="11"/>
+        <line x1="12" y1="11" x2="12.01" y2="11"/>
+        <line x1="16" y1="11" x2="16.01" y2="11"/>
+        <line x1="8" y1="15" x2="8.01" y2="15"/>
+        <line x1="12" y1="15" x2="12.01" y2="15"/>
+        <line x1="16" y1="15" x2="16" y2="18"/>
+      </svg>
+      <span>တွက်ချက်ရန်</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="market">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41 11 3H4v7l9.59 9.59a2 2 0 0 0 2.82 0l4.18-4.18a2 2 0 0 0 0-2.82Z"/>
+        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      </svg>
+      <span>စျေးကွက်ပေါက်စျေး</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="saved">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>သိမ်းထားသောဟင်းပွဲများ</span>
+    </button>
+  </nav>
+
+  <!-- Modal: Add/Edit Ingredient -->
+  <div class="modal-backdrop" id="modal-ing">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-ing-title">ပါဝင်ပစ္စည်း ထည့်ရန်</h3>
+        <button type="button" class="icon-close" data-close="modal-ing">×</button>
+      </div>
+      <form id="form-ing">
+        <input type="hidden" id="ing-edit-id" />
+        <div class="field">
+          <label for="ing-name-input">ပစ္စည်းအမည်</label>
+          <input type="text" id="ing-name-input" class="input" placeholder="ဥပမာ - ဝက်သား" required />
+        </div>
+        <div class="field">
+          <label for="ing-unit-select">ယူနစ် (အလေးချိန်/အရေအတွက်)</label>
+          <select id="ing-unit-select" class="select">
+            <option value="viss">ပိဿာ (Viss) → ကျပ်သား (1 ပိဿာ = 100 ကျပ်သား)</option>
+            <option value="kg">ကီလို (kg) → ဂရမ် (1 kg = 1,000 g)</option>
+            <option value="liter">လီတာ (L) → မီလီ (1 L = 1,000 ml)</option>
+            <option value="unit">ခု/ထုပ်/ဘူး (1:1)</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="ing-price-input" id="ing-price-label">1 ပိဿာ စျေးနှုန်း (MMK)</label>
+            <input type="number" id="ing-price-input" class="input" inputmode="decimal" min="0" step="any" placeholder="32000" required />
+          </div>
+          <div class="field">
+            <label for="ing-qty-input" id="ing-qty-label">သုံးစွဲပမာဏ (ကျပ်သား)</label>
+            <input type="number" id="ing-qty-input" class="input" inputmode="decimal" min="0" step="any" placeholder="15" required />
+          </div>
+        </div>
+        <div class="calc-preview">
+          <span>ကျသင့်ငွေ (အလိုအလျောက်)</span>
+          <strong id="ing-live-cost">0 ကျပ်</strong>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">သိမ်းဆည်းရန်</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Market Picker -->
+  <div class="modal-backdrop" id="modal-picker">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title">စျေးကွက်ပေါက်စျေးမှ ရွေးချယ်ရန်</h3>
+        <button type="button" class="icon-close" data-close="modal-picker">×</button>
+      </div>
+      <input type="search" id="picker-search" class="input search-input" placeholder="ရှာဖွေရန်..." />
+      <div id="picker-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Market Price Item -->
+  <div class="modal-backdrop" id="modal-market">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modal-market-title">စျေးနှုန်းအသစ် ထည့်ရန်</h3>
+        <button type="button" class="icon-close" data-close="modal-market">×</button>
+      </div>
+      <form id="form-market">
+        <input type="hidden" id="mkt-edit-id" />
+        <div class="field">
+          <label for="mkt-name-input">ပစ္စည်းအမည်</label>
+          <input type="text" id="mkt-name-input" class="input" placeholder="ဥပမာ - ဆီ" required />
+        </div>
+        <div class="field">
+          <label for="mkt-unit-select">အခြေခံယူနစ်</label>
+          <select id="mkt-unit-select" class="select">
+            <option value="viss">ပိဿာ (Viss)</option>
+            <option value="kg">ကီလို (kg)</option>
+            <option value="liter">လီတာ (L)</option>
+            <option value="unit">ခု/ထုပ်/ဘူး</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mkt-price-input">ယနေ့ပေါက်စျေး (MMK)</label>
+          <input type="number" id="mkt-price-input" class="input" inputmode="decimal" min="0" step="any" placeholder="12000" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">စျေးနှုန်းသိမ်းရန်</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: View Recipe Summary -->
+  <div class="modal-backdrop" id="modal-view-recipe">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 class="modal-title" id="view-recipe-title">ဟင်းပွဲအနှစ်ချုပ်</h3>
+        <button type="button" class="icon-close" data-close="modal-view-recipe">×</button>
+      </div>
+      <div class="summary-text-box" id="view-recipe-text"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-modal-copy">ကော်ပီကူးရန်</button>
+        <button type="button" class="btn btn-soft" id="btn-modal-edit">ပြင်ဆင်ရန်</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEYS = {
+        market: 'mm_recipe_cost_market_v1',
+        recipes: 'mm_recipe_cost_saved_v1',
+        draft: 'mm_recipe_cost_draft_v1'
+      };
+
+      const UNITS = {
+        viss:  { baseLabel: 'ပိဿာ', subLabel: 'ကျပ်သား', factor: 100 },
+        kg:    { baseLabel: 'ကီလို', subLabel: 'ဂရမ်', factor: 1000 },
+        liter: { baseLabel: 'လီတာ', subLabel: 'မီလီ', factor: 1000 },
+        unit:  { baseLabel: 'ခု/ထုပ်/ဘူး', subLabel: 'ခု/ထုပ်/ဘူး', factor: 1 }
+      };
+
+      const DEFAULT_MARKET = [
+        { id: 'mkt-pork', name: 'ဝက်သား', unit: 'viss', price: 32000 },
+        { id: 'mkt-oil', name: 'စားသုံးဆီ', unit: 'viss', price: 14000 },
+        { id: 'mkt-onion', name: 'ကြက်သွန်နီ', unit: 'viss', price: 4500 },
+        { id: 'mkt-garlic', name: 'ကြက်သွန်ဖြူ', unit: 'viss', price: 12000 },
+        { id: 'mkt-chicken', name: 'ကြက်သား', unit: 'viss', price: 24000 },
+        { id: 'mkt-fishsauce', name: 'ငံပြာရည်', unit: 'liter', price: 8000 },
+        { id: 'mkt-soysauce', name: 'ပဲငံပြာရည်အနောက်', unit: 'liter', price: 9000 },
+        { id: 'mkt-egg', name: 'ကြက်ဥ', unit: 'unit', price: 500 }
+      ];
+
+      function createSampleRecipe() {
+        return {
+          id: 'rcp-sample-pork',
+          name: 'ဝက်သားအချိုချက်',
+          servings: 1,
+          wastagePct: 10,
+          packagingPerServing: 300,
+          targetFoodCostPct: 35,
+          ingredients: [
+            { id: 'ing-sample-1', name: 'ဝက်သား', unit: 'viss', marketPrice: 32000, qty: 15 }
+          ],
+          updatedAt: Date.now()
+        };
+      }
+
+      // Safe storage helpers
+      function readStore(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeStore(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // ignore storage quota errors gracefully
+        }
+      }
+
+      function genId(prefix) {
+        return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMMK(num) {
+        const val = Math.round(Number(num) || 0);
+        return val.toLocaleString('en-US') + ' ကျပ်';
+      }
+
+      function fmtNum(num) {
+        const n = Number(num) || 0;
+        return Number.isInteger(n) ? n.toLocaleString('en-US') : n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+
+      function calcIngredientCost(ing) {
+        const meta = UNITS[ing.unit] || UNITS.unit;
+        const price = Math.max(0, Number(ing.marketPrice) || 0);
+        const qty = Math.max(0, Number(ing.qty) || 0);
+        return (price / meta.factor) * qty;
+      }
+
+      function calcRecipeSummary(recipe) {
+        const servings = Math.max(1, parseInt(recipe.servings, 10) || 1);
+        const wastagePct = Math.max(0, Math.min(100, Number(recipe.wastagePct) || 0));
+        const packagingPerServing = Math.max(0, Number(recipe.packagingPerServing) || 0);
+        const targetFoodCostPct = Math.max(20, Math.min(50, Number(recipe.targetFoodCostPct) || 35));
+
+        const rawCost = (recipe.ingredients || []).reduce((sum, item) => sum + calcIngredientCost(item), 0);
+        const wastageCost = rawCost * (wastagePct / 100);
+        const batchPackaging = packagingPerServing * servings;
+        const totalBatchCost = rawCost + wastageCost + batchPackaging;
+        const netCostPerServing = totalBatchCost / servings;
+
+        const rawSellingPrice = netCostPerServing / (targetFoodCostPct / 100);
+        const recommendedPrice = Math.round(rawSellingPrice / 100) * 100;
+        const grossProfitMmk = recommendedPrice - netCostPerServing;
+        const grossProfitPct = recommendedPrice > 0 ? (grossProfitMmk / recommendedPrice) * 100 : 0;
+        const actualFoodCostPct = recommendedPrice > 0 ? (netCostPerServing / recommendedPrice) * 100 : 0;
+
+        return {
+          servings,
+          wastagePct,
+          packagingPerServing,
+          targetFoodCostPct,
+          rawCost,
+          wastageCost,
+          batchPackaging,
+          totalBatchCost,
+          netCostPerServing,
+          rawSellingPrice,
+          recommendedPrice,
+          grossProfitMmk,
+          grossProfitPct,
+          actualFoodCostPct
+        };
+      }
+
+      function formatBurmeseSummary(recipe) {
+        const s = calcRecipeSummary(recipe);
+        const title = (recipe.name || 'အမည်မသိဟင်းပွဲ').trim();
+        const lines = [
+          '🍲 ' + title + ' (' + s.servings + ' ပွဲစာ)',
+          '━━━━━━━━━━━━━━',
+          'ပါဝင်ပစ္စည်းများ:'
+        ];
+
+        if (!recipe.ingredients || recipe.ingredients.length === 0) {
+          lines.push('- (မထည့်ရသေးပါ)');
+        } else {
+          recipe.ingredients.forEach((ing) => {
+            const u = UNITS[ing.unit] || UNITS.unit;
+            const c = calcIngredientCost(ing);
+            lines.push('- ' + ing.name + ': ' + fmtNum(ing.qty) + ' ' + u.subLabel + ' (' + fmtMMK(c) + ')');
+          });
+        }
+
+        lines.push('━━━━━━━━━━━━━━');
+        lines.push('ပါဝင်ပစ္စည်းစရိတ်: ' + fmtMMK(s.rawCost));
+        lines.push('လေလွင့်စရိတ် (' + fmtNum(s.wastagePct) + '%): ' + fmtMMK(s.wastageCost));
+        lines.push('ထုပ်ပိုးမှုနှင့် တွဲဖက်: ' + fmtMMK(s.batchPackaging));
+        lines.push('တစ်အိုးလုံးကုန်ကျစရိတ်: ' + fmtMMK(s.totalBatchCost));
+        lines.push('တစ်ပွဲစာအသားတင်စရိတ်: ' + fmtMMK(s.netCostPerServing));
+        lines.push('━━━━━━━━━━━━━━');
+        lines.push('ရည်မှန်း FC: ' + fmtNum(s.targetFoodCostPct) + '%');
+        lines.push('အကြံပြုရောင်းစျေး: ' + fmtMMK(s.recommendedPrice));
+        lines.push('တစ်ပွဲအမြတ်ငွေ: ' + fmtMMK(s.grossProfitMmk) + ' (' + s.grossProfitPct.toFixed(1) + '%)');
+        return lines.join('\n');
+      }
+
+      // App State
+      let marketItems = readStore(STORAGE_KEYS.market, null);
+      if (!Array.isArray(marketItems)) {
+        marketItems = DEFAULT_MARKET.slice();
+        writeStore(STORAGE_KEYS.market, marketItems);
+      }
+
+      let savedRecipes = readStore(STORAGE_KEYS.recipes, null);
+      if (!Array.isArray(savedRecipes)) {
+        savedRecipes = [createSampleRecipe()];
+        writeStore(STORAGE_KEYS.recipes, savedRecipes);
+      }
+
+      let currentRecipe = readStore(STORAGE_KEYS.draft, null);
+      if (!currentRecipe || !Array.isArray(currentRecipe.ingredients)) {
+        currentRecipe = createSampleRecipe();
+        writeStore(STORAGE_KEYS.draft, currentRecipe);
+      }
+
+      let viewingRecipeId = null;
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('ကလစ်ဘုတ်သို့ ကော်ပီကူးပြီးပါပြီ');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('ကလစ်ဘုတ်သို့ ကော်ပီကူးပြီးပါပြီ');
+        } catch (e) {
+          showToast('ကော်ပီကူးမရပါ');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openModal(id) {
+        $(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        $(id).classList.remove('open');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+        $('tab-' + tabName).classList.add('active');
+        document.querySelector('.nav-btn[data-tab="' + tabName + '"]').classList.add('active');
+        if (tabName === 'market') renderMarket();
+        if (tabName === 'saved') renderSaved();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function saveDraft() {
+        writeStore(STORAGE_KEYS.draft, currentRecipe);
+      }
+
+      // Render Calculator Tab
+      function renderCalculator() {
+        $('dish-name').value = currentRecipe.name || '';
+        $('servings-input').value = currentRecipe.servings || 1;
+        $('wastage-input').value = currentRecipe.wastagePct != null ? currentRecipe.wastagePct : 10;
+        $('packaging-input').value = currentRecipe.packagingPerServing != null ? currentRecipe.packagingPerServing : 300;
+        $('target-fc-slider').value = currentRecipe.targetFoodCostPct || 35;
+        $('target-fc-label').textContent = (currentRecipe.targetFoodCostPct || 35) + '%';
+
+        const list = $('ingredient-list');
+        const items = currentRecipe.ingredients || [];
+        $('ing-count-badge').textContent = items.length;
+
+        if (items.length === 0) {
+          list.innerHTML = '<div class="empty-state">ပါဝင်ပစ္စည်း မရှိသေးပါ။<br/>အောက်ပါခလုတ်မှ ထည့်သွင်းပါ။</div>';
+        } else {
+          list.innerHTML = items.map((ing) => {
+            const u = UNITS[ing.unit] || UNITS.unit;
+            const cost = calcIngredientCost(ing);
+            return (
+              '<div class="ing-item">' +
+                '<div class="ing-top">' +
+                  '<div>' +
+                    '<div class="ing-name">' + esc(ing.name) + '</div>' +
+                    '<div class="ing-meta">' + fmtMMK(ing.marketPrice) + ' / ' + u.baseLabel + ' • သုံးစွဲ: ' + fmtNum(ing.qty) + ' ' + u.subLabel + '</div>' +
+                  '</div>' +
+                  '<div class="ing-cost">' + fmtMMK(cost) + '</div>' +
+                '</div>' +
+                '<div class="ing-actions">' +
+                  '<button type="button" class="btn btn-outline btn-sm" data-act="edit-ing" data-id="' + esc(ing.id) + '">ပြင်ရန်</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-act="del-ing" data-id="' + esc(ing.id) + '">ဖျက်ရန်</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        renderSummary();
+      }
+
+      function renderSummary() {
+        const s = calcRecipeSummary(currentRecipe);
+        $('sum-rec-price').textContent = fmtMMK(s.recommendedPrice);
+        $('sum-raw-price-note').textContent = 'တွက်ချက်စျေးအတိအကျ - ' + fmtMMK(s.rawSellingPrice);
+        $('sum-batch-cost').textContent = fmtMMK(s.totalBatchCost);
+        $('sum-serving-cost').textContent = fmtMMK(s.netCostPerServing);
+        $('sum-profit-mmk').textContent = fmtMMK(s.grossProfitMmk);
+        $('sum-profit-pct').textContent = s.grossProfitPct.toFixed(1) + '%';
+        $('actual-fc-badge').textContent = 'FC ' + s.actualFoodCostPct.toFixed(1) + '%';
+
+        $('bd-raw').textContent = fmtMMK(s.rawCost);
+        $('bd-wastage-label').textContent = 'လေလွင့်စရိတ် (' + fmtNum(s.wastagePct) + '%)';
+        $('bd-wastage').textContent = fmtMMK(s.wastageCost);
+        $('bd-pack-label').textContent = 'ထုပ်ပိုးမှုနှင့် တွဲဖက် (' + s.servings + ' ပွဲ)';
+        $('bd-pack').textContent = fmtMMK(s.batchPackaging);
+      }
+
+      // Ingredient Modal helpers
+      function updateIngLabels() {
+        const unit = $('ing-unit-select').value;
+        const u = UNITS[unit] || UNITS.unit;
+        $('ing-price-label').textContent = '1 ' + u.baseLabel + ' စျေးနှုန်း (MMK)';
+        $('ing-qty-label').textContent = 'သုံးစွဲပမာဏ (' + u.subLabel + ')';
+        const price = Number($('ing-price-input').value) || 0;
+        const qty = Number($('ing-qty-input').value) || 0;
+        $('ing-live-cost').textContent = fmtMMK((price / u.factor) * qty);
+      }
+
+      function openAddIngModal(prefill) {
+        $('form-ing').reset();
+        $('ing-edit-id').value = '';
+        $('modal-ing-title').textContent = 'ပါဝင်ပစ္စည်း ထည့်ရန်';
+        if (prefill) {
+          $('ing-name-input').value = prefill.name || '';
+          $('ing-unit-select').value = prefill.unit || 'viss';
+          $('ing-price-input').value = prefill.price != null ? prefill.price : '';
+          $('ing-qty-input').value = prefill.unit === 'viss' ? 10 : (prefill.unit === 'unit' ? 1 : 100);
+        }
+        updateIngLabels();
+        openModal('modal-ing');
+      }
+
+      function openEditIngModal(id) {
+        const item = (currentRecipe.ingredients || []).find((x) => x.id === id);
+        if (!item) return;
+        $('ing-edit-id').value = item.id;
+        $('modal-ing-title').textContent = 'ပါဝင်ပစ္စည်း ပြင်ဆင်ရန်';
+        $('ing-name-input').value = item.name;
+        $('ing-unit-select').value = item.unit;
+        $('ing-price-input').value = item.marketPrice;
+        $('ing-qty-input').value = item.qty;
+        updateIngLabels();
+        openModal('modal-ing');
+      }
+
+      // Render Market Picker
+      function renderPicker() {
+        const q = ($('picker-search').value || '').trim().toLowerCase();
+        const filtered = marketItems.filter((m) => !q || m.name.toLowerCase().includes(q));
+        const container = $('picker-list');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state">ပစ္စည်း မတွေ့ပါ။</div>';
+          return;
+        }
+        container.innerHTML = filtered.map((m) => {
+          const u = UNITS[m.unit] || UNITS.unit;
+          return (
+            '<div class="market-item">' +
+              '<div class="market-row">' +
+                '<div>' +
+                  '<div class="ing-name">' + esc(m.name) + '</div>' +
+                  '<div class="ing-meta">1 ' + u.baseLabel + ' လျှင်</div>' +
+                '</div>' +
+                '<div style="display:flex;align-items:center;gap:8px;">' +
+                  '<div class="market-price">' + fmtMMK(m.price) + '</div>' +
+                  '<button type="button" class="btn btn-primary btn-sm" data-act="pick-mkt" data-id="' + esc(m.id) + '">ရွေးရန်</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Render Market Price Book Tab
+      function renderMarket() {
+        const q = ($('market-search').value || '').trim().toLowerCase();
+        const filtered = marketItems.filter((m) => !q || m.name.toLowerCase().includes(q));
+        const container = $('market-list');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state">စျေးကွက်ပေါက်စျေး စာရင်း မရှိသေးပါ။</div>';
+          return;
+        }
+        container.innerHTML = filtered.map((m) => {
+          const u = UNITS[m.unit] || UNITS.unit;
+          return (
+            '<div class="market-item">' +
+              '<div class="market-row">' +
+                '<div>' +
+                  '<div class="ing-name">' + esc(m.name) + '</div>' +
+                  '<div class="ing-meta">အခြေခံယူနစ်: ' + u.baseLabel + '</div>' +
+                '</div>' +
+                '<div class="market-price">' + fmtMMK(m.price) + '</div>' +
+              '</div>' +
+              '<div class="ing-actions">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-act="use-mkt" data-id="' + esc(m.id) + '">ဟင်းထဲထည့်</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-act="edit-mkt" data-id="' + esc(m.id) + '">ပြင်ရန်</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-act="del-mkt" data-id="' + esc(m.id) + '">ဖျက်ရန်</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Render Saved Recipes Tab
+      function renderSaved() {
+        const q = ($('saved-search').value || '').trim().toLowerCase();
+        const filtered = savedRecipes.filter((r) => !q || (r.name || '').toLowerCase().includes(q));
+        $('saved-count-badge').textContent = savedRecipes.length;
+        const container = $('saved-list');
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-state">သိမ်းထားသော ဟင်းပွဲ မရှိသေးပါ။</div>';
+          return;
+        }
+        container.innerHTML = filtered.map((r) => {
+          const s = calcRecipeSummary(r);
+          return (
+            '<div class="recipe-item">' +
+              '<div class="ing-top">' +
+                '<div>' +
+                  '<div class="ing-name">' + esc(r.name || 'အမည်မသိဟင်းပွဲ') + '</div>' +
+                  '<div class="ing-meta">' + s.servings + ' ပွဲစာ • ပါဝင်ပစ္စည်း ' + (r.ingredients ? r.ingredients.length : 0) + ' မျိုး • FC ' + fmtNum(s.targetFoodCostPct) + '%</div>' +
+                '</div>' +
+                '<span class="pill">' + s.grossProfitPct.toFixed(0) + '% အမြတ်</span>' +
+              '</div>' +
+              '<div class="recipe-metrics">' +
+                '<div><div class="recipe-metric-label">တစ်ပွဲစရိတ်</div><div class="recipe-metric-val">' + fmtMMK(s.netCostPerServing) + '</div></div>' +
+                '<div><div class="recipe-metric-label">ရောင်းစျေး</div><div class="recipe-metric-val" style="color:var(--primary);">' + fmtMMK(s.recommendedPrice) + '</div></div>' +
+                '<div><div class="recipe-metric-label">အမြတ်ငွေ</div><div class="recipe-metric-val">' + fmtMMK(s.grossProfitMmk) + '</div></div>' +
+              '</div>' +
+              '<div class="recipe-actions">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-act="view-rcp" data-id="' + esc(r.id) + '">ကြည့်</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-act="edit-rcp" data-id="' + esc(r.id) + '">ပြင်</button>' +
+                '<button type="button" class="btn btn-outline btn-sm" data-act="dup-rcp" data-id="' + esc(r.id) + '">ပွား</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-act="del-rcp" data-id="' + esc(r.id) + '">ဖျက်</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Wire events
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Calculator inputs
+      $('dish-name').addEventListener('input', (e) => {
+        currentRecipe.name = e.target.value;
+        saveDraft();
+      });
+
+      $('servings-input').addEventListener('input', (e) => {
+        currentRecipe.servings = Math.max(1, parseInt(e.target.value, 10) || 1);
+        saveDraft();
+        renderSummary();
+      });
+
+      $('servings-dec').addEventListener('click', () => {
+        currentRecipe.servings = Math.max(1, (parseInt(currentRecipe.servings, 10) || 1) - 1);
+        $('servings-input').value = currentRecipe.servings;
+        saveDraft();
+        renderSummary();
+      });
+
+      $('servings-inc').addEventListener('click', () => {
+        currentRecipe.servings = (parseInt(currentRecipe.servings, 10) || 1) + 1;
+        $('servings-input').value = currentRecipe.servings;
+        saveDraft();
+        renderSummary();
+      });
+
+      $('wastage-input').addEventListener('input', (e) => {
+        currentRecipe.wastagePct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+        saveDraft();
+        renderSummary();
+      });
+
+      $('packaging-input').addEventListener('input', (e) => {
+        currentRecipe.packagingPerServing = Math.max(0, Number(e.target.value) || 0);
+        saveDraft();
+        renderSummary();
+      });
+
+      $('target-fc-slider').addEventListener('input', (e) => {
+        currentRecipe.targetFoodCostPct = Number(e.target.value) || 35;
+        $('target-fc-label').textContent = currentRecipe.targetFoodCostPct + '%';
+        saveDraft();
+        renderSummary();
+      });
+
+      $('btn-new-recipe').addEventListener('click', () => {
+        currentRecipe = {
+          id: genId('rcp'),
+          name: '',
+          servings: 1,
+          wastagePct: 10,
+          packagingPerServing: 300,
+          targetFoodCostPct: 35,
+          ingredients: [],
+          updatedAt: Date.now()
+        };
+        saveDraft();
+        renderCalculator();
+        showToast('ဟင်းပွဲအသစ် စတင်လိုက်ပါပြီ');
+      });
+
+      $('btn-open-add-ing').addEventListener('click', () => openAddIngModal());
+      $('btn-open-market-picker').addEventListener('click', () => {
+        $('picker-search').value = '';
+        renderPicker();
+        openModal('modal-picker');
+      });
+
+      $('picker-search').addEventListener('input', renderPicker);
+      $('market-search').addEventListener('input', renderMarket);
+      $('saved-search').addEventListener('input', renderSaved);
+
+      $('ing-unit-select').addEventListener('change', updateIngLabels);
+      $('ing-price-input').addEventListener('input', updateIngLabels);
+      $('ing-qty-input').addEventListener('input', updateIngLabels);
+
+      $('form-ing').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = $('ing-edit-id').value;
+        const name = $('ing-name-input').value.trim();
+        const unit = $('ing-unit-select').value;
+        const marketPrice = Math.max(0, Number($('ing-price-input').value) || 0);
+        const qty = Math.max(0, Number($('ing-qty-input').value) || 0);
+        if (!name) return;
+
+        if (editId) {
+          const idx = currentRecipe.ingredients.findIndex((x) => x.id === editId);
+          if (idx >= 0) {
+            currentRecipe.ingredients[idx] = { id: editId, name, unit, marketPrice, qty };
+          }
+          showToast('ပြင်ဆင်ပြီးပါပြီ');
+        } else {
+          currentRecipe.ingredients.push({ id: genId('ing'), name, unit, marketPrice, qty });
+          showToast('ပါဝင်ပစ္စည်း ထည့်ပြီးပါပြီ');
+        }
+
+        saveDraft();
+        renderCalculator();
+        closeModal('modal-ing');
+      });
+
+      $('ingredient-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.dataset.act === 'edit-ing') {
+          openEditIngModal(id);
+        } else if (btn.dataset.act === 'del-ing') {
+          currentRecipe.ingredients = currentRecipe.ingredients.filter((x) => x.id !== id);
+          saveDraft();
+          renderCalculator();
+          showToast('ဖျက်ပြီးပါပြီ');
+        }
+      });
+
+      $('picker-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act="pick-mkt"]');
+        if (!btn) return;
+        const m = marketItems.find((x) => x.id === btn.dataset.id);
+        if (!m) return;
+        closeModal('modal-picker');
+        openAddIngModal(m);
+      });
+
+      // Market Book actions
+      $('btn-open-add-market').addEventListener('click', () => {
+        $('form-market').reset();
+        $('mkt-edit-id').value = '';
+        $('modal-market-title').textContent = 'စျေးနှုန်းအသစ် ထည့်ရန်';
+        openModal('modal-market');
+      });
+
+      $('form-market').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = $('mkt-edit-id').value;
+        const name = $('mkt-name-input').value.trim();
+        const unit = $('mkt-unit-select').value;
+        const price = Math.max(0, Number($('mkt-price-input').value) || 0);
+        if (!name) return;
+
+        if (editId) {
+          const idx = marketItems.findIndex((x) => x.id === editId);
+          if (idx >= 0) marketItems[idx] = { id: editId, name, unit, price };
+          showToast('စျေးနှုန်း အပ်ဒိတ်လုပ်ပြီးပါပြီ');
+        } else {
+          marketItems.unshift({ id: genId('mkt'), name, unit, price });
+          showToast('စျေးနှုန်းအသစ် သိမ်းပြီးပါပြီ');
+        }
+
+        writeStore(STORAGE_KEYS.market, marketItems);
+        renderMarket();
+        closeModal('modal-market');
+      });
+
+      $('market-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const m = marketItems.find((x) => x.id === id);
+        if (!m) return;
+
+        if (btn.dataset.act === 'use-mkt') {
+          switchTab('calc');
+          openAddIngModal(m);
+        } else if (btn.dataset.act === 'edit-mkt') {
+          $('mkt-edit-id').value = m.id;
+          $('modal-market-title').textContent = 'စျေးနှုန်း ပြင်ဆင်ရန်';
+          $('mkt-name-input').value = m.name;
+          $('mkt-unit-select').value = m.unit;
+          $('mkt-price-input').value = m.price;
+          openModal('modal-market');
+        } else if (btn.dataset.act === 'del-mkt') {
+          marketItems = marketItems.filter((x) => x.id !== id);
+          writeStore(STORAGE_KEYS.market, marketItems);
+          renderMarket();
+          showToast('ဖျက်ပြီးပါပြီ');
+        }
+      });
+
+      // Save & Copy Recipe
+      $('btn-save-recipe').addEventListener('click', () => {
+        const name = (currentRecipe.name || '').trim();
+        if (!name) {
+          showToast('ကျေးဇူးပြု၍ ဟင်းပွဲအမည် ရိုက်ထည့်ပါ');
+          $('dish-name').focus();
+          return;
+        }
+        const clone = JSON.parse(JSON.stringify(currentRecipe));
+        clone.name = name;
+        clone.updatedAt = Date.now();
+        if (!clone.id) clone.id = genId('rcp');
+
+        const existingIdx = savedRecipes.findIndex((r) => r.id === clone.id);
+        if (existingIdx >= 0) {
+          savedRecipes[existingIdx] = clone;
+          showToast('ဟင်းပွဲ အချက်အလက် ပြင်ဆင်သိမ်းပြီးပါပြီ');
+        } else {
+          savedRecipes.unshift(clone);
+          showToast('ဟင်းပွဲအသစ် သိမ်းဆည်းပြီးပါပြီ');
+        }
+        writeStore(STORAGE_KEYS.recipes, savedRecipes);
+        currentRecipe.id = clone.id;
+        saveDraft();
+      });
+
+      $('btn-copy-summary').addEventListener('click', () => {
+        copyText(formatBurmeseSummary(currentRecipe));
+      });
+
+      // Saved Recipes List actions
+      $('saved-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const r = savedRecipes.find((x) => x.id === id);
+        if (!r) return;
+
+        if (btn.dataset.act === 'view-rcp') {
+          viewingRecipeId = id;
+          $('view-recipe-title').textContent = r.name || 'ဟင်းပွဲအနှစ်ချုပ်';
+          $('view-recipe-text').textContent = formatBurmeseSummary(r);
+          openModal('modal-view-recipe');
+        } else if (btn.dataset.act === 'edit-rcp') {
+          currentRecipe = JSON.parse(JSON.stringify(r));
+          saveDraft();
+          renderCalculator();
+          switchTab('calc');
+          showToast('ဟင်းပွဲကို တွက်ချက်ရန်သို့ တင်ပြီးပါပြီ');
+        } else if (btn.dataset.act === 'dup-rcp') {
+          const dup = JSON.parse(JSON.stringify(r));
+          dup.id = genId('rcp');
+          dup.name = (r.name || 'ဟင်းပွဲ') + ' (မိတ္တူ)';
+          dup.updatedAt = Date.now();
+          savedRecipes.unshift(dup);
+          writeStore(STORAGE_KEYS.recipes, savedRecipes);
+          renderSaved();
+          showToast('ဟင်းပွဲ ပွားပြီးပါပြီ');
+        } else if (btn.dataset.act === 'del-rcp') {
+          savedRecipes = savedRecipes.filter((x) => x.id !== id);
+          writeStore(STORAGE_KEYS.recipes, savedRecipes);
+          renderSaved();
+          showToast('ဟင်းပွဲ ဖျက်ပြီးပါပြီ');
+        }
+      });
+
+      $('btn-modal-copy').addEventListener('click', () => {
+        const r = savedRecipes.find((x) => x.id === viewingRecipeId);
+        if (r) copyText(formatBurmeseSummary(r));
+      });
+
+      $('btn-modal-edit').addEventListener('click', () => {
+        const r = savedRecipes.find((x) => x.id === viewingRecipeId);
+        if (!r) return;
+        currentRecipe = JSON.parse(JSON.stringify(r));
+        saveDraft();
+        closeModal('modal-view-recipe');
+        renderCalculator();
+        switchTab('calc');
+      });
+
+      // Expose tiny test hook for verification
+      window.__RECIPE_COST_APP__ = {
+        calcIngredientCost,
+        calcRecipeSummary,
+        formatBurmeseSummary,
+        UNITS
+      };
+
+      // Initialize UI
+      renderCalculator();
+
+      // Register Service Worker for offline PWA (safe under file:// or capacitor://)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
